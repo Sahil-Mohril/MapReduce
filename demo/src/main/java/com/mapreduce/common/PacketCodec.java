@@ -16,16 +16,28 @@ public class PacketCodec {
     }
 
     public static void write(OutputStream out, Packet packet) throws IOException {
-        DataOutputStream dos = (out instanceof DataOutputStream d) ? d : new DataOutputStream(out);
+        DataOutputStream dos;
+
+        if (out instanceof DataOutputStream) {
+            dos = (DataOutputStream) out;
+        } else {
+            dos = new DataOutputStream(out);
+        }
         byte[] jsonBytes = packet.toJson().getBytes(StandardCharsets.UTF_8);
-        dos.write(packet.getType());
-        dos.write(jsonBytes.length);
+        dos.writeByte(packet.getType());
+        dos.writeInt(jsonBytes.length);
         dos.write(jsonBytes);
         dos.flush();
     }
 
     public static Packet read(InputStream in) throws IOException {
-        DataInputStream dis = (in instanceof DataInputStream d) ? d : new DataInputStream(in);
+        DataInputStream dis;
+
+        if (in instanceof DataInputStream) {
+            dis = (DataInputStream) in;
+        } else {
+            dis = new DataInputStream(in);
+        }
         byte type = dis.readByte();
         int length = dis.readInt();
         if (length < 0 || length > MAX_PAYLOAD_BYTES) {

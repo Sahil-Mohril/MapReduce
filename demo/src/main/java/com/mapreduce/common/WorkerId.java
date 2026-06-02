@@ -24,7 +24,11 @@ public class WorkerId {
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof WorkerId w && id.equals(w.id);
+        if (!(o instanceof WorkerId))
+            return false;
+
+        WorkerId w = (WorkerId) o;
+        return id.equals(w.id);
     }
 
     @Override

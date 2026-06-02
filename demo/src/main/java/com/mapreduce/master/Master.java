@@ -10,6 +10,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
 import java.util.concurrent.*;
+import java.util.List;
 import java.util.Map;
 
 import com.mapreduce.common.*;
@@ -100,8 +101,23 @@ public class Master {
                 + ". Total live workers: " + workers.size());
     }
 
+    public void loadSplits(String inputfile, String mapperClass, long splitBytes, int numReducers,
+            String intermediateDir) throws IOException {
+        InputSplitter splitter = new InputSplitter(splitBytes, mapperClass, numReducers, intermediateDir);
+        List<MapTask> tasks = splitter.split(inputfile);
+
+    }
+
     public static void main(String args[]) throws IOException {
-        new Master().start();
+        // new Master().start();
+        String inputfile = args[0];
+        String mapperClass = args[1];
+        long splitBytes = args.length > 2 ? Long.parseLong(args[2]) * 1024 * 1024 : InputSplitter.defaultSplit;
+        int numReducers = args.length > 3 ? Integer.parseInt(args[3]) : 3;
+        String intermediateDir = args.length > 4 ? args[4] : System.getProperty("java.io.tmpdir") + "/mapreduce";
+        Master master = new Master();
+        master.loadSplits(inputfile, mapperClass, splitBytes, numReducers, intermediateDir);
+        master.start();
     }
 
 }

@@ -15,16 +15,24 @@ public class PacketType {
     public static final byte SHUTDOWN = 0x12;
 
     public static String name(byte type) {
-        return switch (type) {
-            case REGISTER_WORKER -> "REGISTER_WORKER";
-            case HEARTBEAT -> "HEARTBEAT";
-            case TASK_COMPLETE -> "TASK_COMPLETE";
-            case TASK_FAILED -> "TASK_FAILED";
-            case ASSIGN_TASK -> "ASSIGN_TASK";
-            case ACK_REGISTER -> "ACK_REGISTER";
-            case SHUTDOWN -> "SHUTDOWN";
-            default -> String.format("UNKNOWN(0x%02X)", type);
-        };
+        switch (type) {
+            case REGISTER_WORKER:
+                return "REGISTER_WORKER";
+            case HEARTBEAT:
+                return "HEARTBEAT";
+            case TASK_COMPLETE:
+                return "TASK_COMPLETE";
+            case TASK_FAILED:
+                return "TASK_FAILED";
+            case ASSIGN_TASK:
+                return "ASSIGN_TASK";
+            case ACK_REGISTER:
+                return "ACK_REGISTER";
+            case SHUTDOWN:
+                return "SHUTDOWN";
+            default:
+                return String.format("UNKNOWN(0x%02X)", type);
+        }
     }
 
 }
